@@ -1,0 +1,21 @@
+{
+  "family": "myapp-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::723827336697:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "myapp-container",
+      "image": "723827336697.dkr.ecr.eu-north-1.amazonaws.com/myapp-backend:latest",
+      "portMappings": [
+        {
+          "containerPort": 5000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true
+    }
+  ]
+}
